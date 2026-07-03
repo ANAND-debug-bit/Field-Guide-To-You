@@ -164,6 +164,89 @@ margin-bottom: 8px; }
   color: var(--moss);
   letter-spacing: 0.04em; }
 
+/* the three little stat boxes: population, odds, matches */
+.stat-row { display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 32px; }
+
+.stat-box { text-align: center;
+  padding: 14px 8px;
+  border: 1.5px solid var(--line); }
+
+.stat-box .stat-number { font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--pine); }
+
+.stat-box .stat-caption { font-size: 0.7rem;
+  color: var(--moss);
+  margin-top: 4px; }
+
+.breakdown-title { font-family: var(--font-display);
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+  margin-top: 28px; }
+
+.chart-caption { font-size: 0.82rem;
+  color: var(--moss);
+  margin-bottom: 16px; }
+
+.trait-card { border: 1.5px solid var(--line);
+  padding: 14px 16px;
+  margin-bottom: 10px; }
+
+.trait-card-top { display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px; }
+
+.trait-card-top .trait-name { font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  color: var(--moss); }
+
+.trait-card-top .trait-value { font-weight: 600;}
+
+.trait-card-top .trait-percent { font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--amber); }
+
+.trait-note { font-size: 0.85rem;
+  color: var(--ink);
+  opacity: 0.75; }
+
+.bar-chart { display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 100px;
+  border-bottom: 1.5px solid var(--ink);
+  padding-bottom: 4px; }
+
+.bar { flex: 1;
+  background-color: var(--line);
+  min-height: 4px;
+  position: relative; }
+
+.bar.active { background-color: var(--amber); }
+
+.bar-labels {display: flex;
+  gap: 4px;
+  margin-top: 6px;}
+
+.bar-labels span {flex: 1;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  color: var(--moss);}
+
+footer { text-align: center;
+  padding: 30px 20px 50px;
+  font-size: 0.8rem;
+  color: var(--moss); }
+@media (max-width: 480px) { .card { padding: 24px 18px; box-shadow: 4px 4px 0 var(--pine); }
+.stat-row { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 
 
 
