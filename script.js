@@ -106,11 +106,60 @@ function showResult(traits, birthMonth) {
   const meterPercent = Math.min(100, Math.log10(oneInX) * 14);
   document.getElementById("rarity-meter-fill").style.width = meterPercent + "%";
 
+  const statRow = document.getElementById("stat-row");
+  statRow.innerHTML = `
+    <div class="stat-box">
+      <div class="stat-number">${(referencePopulation / 1_000_000_000).toFixed(1)}B</div>
+      <div class="stat-caption">reference population</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">${(combinedProbability * 100).toFixed(6)}%</div>
+      <div class="stat-caption">combined odds</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">${estimatedMatches.toLocaleString()}</div>
+      <div class="stat-caption">estimated matches</div>
+    </div>
+  `;
+  
+  const breakdownContainer = document.getElementById("trait-breakdown");
+  breakdownContainer.innerHTML = ""; 
+  traits.forEach(function (trait) {
+    const card = document.createElement("div");
+    card.className = "trait-card";
+    card.innerHTML = `
+      <div class="trait-card-top">
+        <span class="trait-name">${trait.label}</span>
+        <span class="trait-percent">${trait.percent}% share this</span>
+      </div>
+      <div class="trait-value">${trait.value}</div>
+      <p class="trait-note">${traitNotes[trait.key]}</p>`;
+    breakdownContainer.appendChild(card);
+  });
 
+  drawBarChart(birthMonth);
 
+  // Swap the form out for the results
+  formSection.hidden = true;
+  resultSection.hidden = false;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
+// draws all 12 birthday month bars and lights up whichever one the user picked :)
+function drawBarChart(selectedMonth) {
+  const chart = document.getElementById("bar-chart");
+  chart.innerHTML = "";
 
+  const months = Object.keys(birthMonthData);
+  const highestValue = Math.max(...Object.values(birthMonthData));
 
+  months.forEach(function (month) {
+    const bar = document.createElement("div");
+    bar.className = "bar" + (month === selectedMonth ? " active" : "");
 
-
+    const heightPercent = (birthMonthData[month] / highestValue) * 100;
+    bar.style.height = heightPercent + "%";
+    bar.title = `${month}: ${birthMonthData[month]}%`;
+    chart.appendChild(bar); });
+}
 
